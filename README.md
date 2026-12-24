@@ -1,18 +1,28 @@
 # Secret Republic: Browser-Based Cyber Security RPG
 
+<div align="center">
+
 [![CI](https://github.com/nenuadrian/secret-republic-browser-based-cyber-security-rpg-v4/actions/workflows/ci.yml/badge.svg)](https://github.com/nenuadrian/secret-republic-browser-based-cyber-security-rpg-v4/actions/workflows/ci.yml)
 [![Docker image](https://github.com/nenuadrian/secret-republic-browser-based-cyber-security-rpg-v4/actions/workflows/docker.yml/badge.svg)](https://github.com/nenuadrian/secret-republic-browser-based-cyber-security-rpg-v4/pkgs/container/secret-republic-browser-based-cyber-security-rpg-v4)
 [![Docs](https://github.com/nenuadrian/secret-republic-browser-based-cyber-security-rpg-v4/actions/workflows/docs-pages.yml/badge.svg)](https://nenuadrian.github.io/secret-republic-browser-based-cyber-security-rpg-v4/)
 [![Latest release](https://img.shields.io/github/v/release/nenuadrian/secret-republic-browser-based-cyber-security-rpg-v4?include_prereleases&sort=semver)](https://github.com/nenuadrian/secret-republic-browser-based-cyber-security-rpg-v4/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+[Documentation](https://nenuadrian.github.io/secret-republic-browser-based-cyber-security-rpg-v4/) |
+[Quick start](https://nenuadrian.github.io/secret-republic-browser-based-cyber-security-rpg-v4/getting-started/quick-start/) |
+[Screenshots](https://nenuadrian.github.io/secret-republic-browser-based-cyber-security-rpg-v4/game/screenshots/) |
+[Docker image](https://github.com/nenuadrian/secret-republic-browser-based-cyber-security-rpg-v4/pkgs/container/secret-republic-browser-based-cyber-security-rpg-v4) |
+[Releases](https://github.com/nenuadrian/secret-republic-browser-based-cyber-security-rpg-v4/releases) |
+[Contributing](https://nenuadrian.github.io/secret-republic-browser-based-cyber-security-rpg-v4/development/contributing/) |
+[Version 3](https://github.com/nenuadrian/secret-republic-browser-based-cyber-security-rpg-v3)
+
+</div>
+
 ![Secret Republic](images/cover.jpg)
 
 **Secret Republic** is an open source, browser-based **cyber security RPG**. Players break into
 simulated servers, crack passwords, read intercepted mail and run SQL against live databases, guided by
 an AI voice. Admins can build missions of their own in the in-game designer.
-
-**📖 Documentation: https://nenuadrian.github.io/secret-republic-browser-based-cyber-security-rpg-v4/**
 
 ## Features
 
