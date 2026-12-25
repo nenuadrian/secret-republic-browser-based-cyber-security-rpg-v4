@@ -12,6 +12,14 @@ if (!class_exists('Model', false)) {
 	class Model {}
 }
 
+// The logged-in player, whose columns a test sets in Hacker::$player.
+if (!class_exists('Hacker', false)) {
+	class Hacker {
+		public static $player = array();
+		public static function get($field) { return self::$player[$field] ?? null; }
+	}
+}
+
 // Model\Foo => fuel/app/classes/model/foo.php
 spl_autoload_register(static function (string $class): void {
 	if (strncmp($class, 'Model\\', 6) !== 0) {
