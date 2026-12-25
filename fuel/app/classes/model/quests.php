@@ -38,6 +38,20 @@ class Quests extends \Model {
         return $quests;
     }
 
+    /** Whether the player can start the mission now, given its type and when they last finished it. */
+    public static function available($quest) {
+        return $quest['type'] == 1 && !$quest['times'] || $quest['type'] == 3 || $quest['type'] == 2 && $quest['last_done'] <= time() - 24 * 60 * 60;
+    }
+
+    /** Whether the mission is in a storyline the player sees, meets its requirements and is available. */
+    public static function playable($quest_id) {
+        $groups = array_column(Quests::groups(), 'quest_group_id');
+        foreach (Quests::missions() as $quest) {
+            if ($quest['quest_id'] == $quest_id) return in_array($quest['quest_group_id'], $groups) && Quests::available($quest);
+        }
+        return false;
+    }
+
     public static function record_completion($user_id, $quest_id, $time) {
         $user_mission = \DB::select('user_mission_id', 'best_time')->from('user_mission')->where('quest_id', $quest_id)->where('user_id', $user_id)->execute()->as_array();
         if (!count($user_mission)) {

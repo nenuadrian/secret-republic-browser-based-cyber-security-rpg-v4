@@ -22,7 +22,7 @@ class Controller_Quests extends Controller {
 
         $quests = Quests::of($group);
         foreach($quests as &$q) {
-          $q['available'] = $q['type'] == 1 && !$q['times'] || $q['type'] == 3 || $q['type'] == 2 && $q['last_done'] <= time() - 24 * 60 * 60;
+          $q['available'] = Quests::available($q);
           if (!$q['available'] && $q['type'] == 2) {
             $q['available_in'] = $q['last_done'] - time() + 24 * 60 * 60;
           }
@@ -34,6 +34,10 @@ class Controller_Quests extends Controller {
 
     public function action_play($mission) {
         if (Task::get_one(Hacker::id(), 1)) Response::redirect(Uri::create('quests/interface'));
+        if (!Quests::playable($mission)) {
+          Messages::error('This mission is not available to you.');
+          Response::redirect(Uri::create('quests'));
+        }
         $data = array('mission' => Missions::prepare_data($mission));
         Task::create(Hacker::id(), 1, $data['mission']['duration'] * 60, $data, $mission);
         Response::redirect(Uri::create('quests/interface'));

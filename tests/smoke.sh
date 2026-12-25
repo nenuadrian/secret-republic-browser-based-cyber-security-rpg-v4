@@ -69,6 +69,10 @@ read -r code location < <(req "$BASE/quests/play/9")
 read -r code _ < <(req "$BASE/quests/interface")
 [[ "$code" == 200 ]] && grep -q 'cancel mission' "$BODY" || fail "mission interface: $code"
 req -d "cancel=true" "$BASE/quests/interface" >/dev/null
+for closed in 12 15 99999; do # a training mission, a draft and one that doesn't exist
+	read -r code location < <(req "$BASE/quests/play/$closed")
+	[[ "$code" == 302 && "$location" == */quests ]] || fail "quests/play/$closed should be closed: $code $location"
+done
 
 echo "10. cron endpoints"
 read -r code _ < <(req "$BASE/cron/rankings/${SR_CRON_HASH:-YOUR_UNIQUE_HASH}")

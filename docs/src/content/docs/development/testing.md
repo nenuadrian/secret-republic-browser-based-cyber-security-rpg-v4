@@ -24,7 +24,7 @@ models without booting the framework.
 4. the new admin logs in
 5. 18 game and Cardinal pages return `200`
 6. `/profile` opens your own profile, unknown players get a 404, and old `/hacker/...` URLs redirect
-7. a mission starts and the mission interface renders
+7. a mission starts and the mission interface renders, while missions that aren't open to the player don't start
 8. cron endpoints accept the right hash and reject a wrong one
 
 ```bash
