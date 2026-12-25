@@ -17,4 +17,14 @@ final class SkillsTest extends TestCase
 			$this->assertIsArray(($skill['influence'])(1), "skill $id influence");
 		}
 	}
+
+	public function testPointsAreSpentOnAKnownSkillWithinWhatThePlayerHas(): void
+	{
+		$skills = Skills::process(null);
+		$this->assertTrue(Skills::can_add_points($skills, 1, 3, 3));
+		$this->assertFalse(Skills::can_add_points($skills, 1, 4, 3));
+		$this->assertFalse(Skills::can_add_points($skills, 1, 0, 3));
+		$this->assertFalse(Skills::can_add_points($skills, 1, -5, 3));
+		$this->assertFalse(Skills::can_add_points($skills, 99, 1, 3));
+	}
 }

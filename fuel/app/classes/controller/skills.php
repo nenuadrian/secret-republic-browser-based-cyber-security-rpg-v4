@@ -10,10 +10,10 @@ class Controller_Skills extends Controller {
 
     	$skills = Skills::process(Hacker::get('skills'));
 
-    	if (Hacker::get('skill_points') && Input::post('add_points') && intval(Input::post('points')) <= Hacker::get('skill_points')) {
-    		$skill_id = intval(Input::post('add_points'));
-        $points = intval(Input::post('points'));
+    	$skill_id = intval(Input::post('add_points'));
+    	$points = intval(Input::post('points'));
 
+    	if (Skills::can_add_points($skills, $skill_id, $points, Hacker::get('skill_points'))) {
     		Skills::add_experience($skills[$skill_id], $points);
     		Skills::save(Hacker::id(), $skills);
     		Hacker::update(array('skill_points' => DB::expr('skill_points - ' . $points)));
