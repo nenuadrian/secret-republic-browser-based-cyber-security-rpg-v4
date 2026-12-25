@@ -24,6 +24,19 @@ final class MissionsTest extends TestCase
 		$this->assertSame(Missions::UNCRACKABLE, Missions::task_duration(Missions::UNCRACKABLE, 100));
 	}
 
+	public function testARequiredProgramRunsOnTheServiceItNames(): void
+	{
+		$mission = array(
+			'users' => array(7 => array('service_id' => '3')),
+			'entities' => array(1 => array('user_id' => '7', 'running' => true), 2 => array('user_id' => '7')),
+		);
+		$this->assertTrue(Missions::requirement_running($mission, array('1')));
+		$this->assertTrue(Missions::requirement_running($mission, array('1', '3')));
+		$this->assertFalse(Missions::requirement_running($mission, array('1', '4')));
+		$this->assertFalse(Missions::requirement_running($mission, array('2', '3')));
+		$this->assertFalse(Missions::requirement_running($mission, array('9')));
+	}
+
 	public function testEverySkillInfluencesAKnownCommand(): void
 	{
 		$influences = array_keys(Model\Skills::influence_total(null));

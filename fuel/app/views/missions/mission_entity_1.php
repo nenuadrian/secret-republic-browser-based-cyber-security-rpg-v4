@@ -22,15 +22,15 @@
 			<?php if ($entity['required_running']): ?>
 				<h3>execution requirements</h3>
 				<?php foreach($entity['required_running'] as $rr): ?>
-					<p><?php echo $mission['entities'][$rr[0]]['title']; ?>
+					<p><?php echo isset($mission['entities'][$rr[0]]) ? $mission['entities'][$rr[0]]['title'] : 'an erased program'; ?>
 
 						<?php if(isset($rr[1])): ?>
 							on <?php echo $mission['servers'][$mission['services'][$rr[1]]['quest_server_id']]['ip']; ?>:<?php echo $mission['services'][$rr[1]]['port']; ?>
-								<?php if (isset($mission['entities'][$rr[0]]['running']) && (!isset($rr[1]) || $mission['entities'][$rr[0]]['service_id'] == $rr[1])): ?>
-								  yes
-								<?php else: $can_run = false; ?>
-								no
-								<?php endif; ?>
+						<?php endif; ?>
+						<?php if (\Model\Missions::requirement_running($mission, $rr)): ?>
+							yes
+						<?php else: $can_run = false; ?>
+							no
 						<?php endif; ?>
 					</p>
 				<?php endforeach; ?>

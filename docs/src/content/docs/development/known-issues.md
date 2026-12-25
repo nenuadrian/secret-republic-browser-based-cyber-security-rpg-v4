@@ -11,7 +11,6 @@ and a good first contribution. Paths are relative to `fuel/app/`.
 | Issue | Where |
 | ----- | ----- |
 | Side objective type **Crack user** is never checked, so it can't complete | `classes/model/missions.php` |
-| `required_running` with the `entityId:serviceId` form can never be satisfied | `classes/model/missions.php` |
 
 ## Incomplete features
 
