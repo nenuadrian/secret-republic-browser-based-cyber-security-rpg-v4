@@ -20,6 +20,7 @@ in-game operating system and speaks to you. You register, read the story, and st
 | System | Where | How it works |
 | ------ | ----- | ------------ |
 | Levels & experience | header, dashboard | Level *n* needs *(n + 1) × 10* experience. Experience comes from rewards. |
+| Daily streak | on login | Logging in on consecutive days gives *3 × days* experience from the second day, and an achievement at 5, 15, 30 and 60 days. A missed day starts again at 1. |
 | Money | header (cube icon) | Earned from missions and training. |
 | [Missions](../missions/) | `/quests` | Normal (once), daily (every 24 h) or repeatable. One mission runs at a time. |
 | Skills | `/skills` | Six skills: Parallel programming, Vulnerability analysis, Network security, Database, Firewall cracking and Cryptography. Each skill point adds one skill experience. |

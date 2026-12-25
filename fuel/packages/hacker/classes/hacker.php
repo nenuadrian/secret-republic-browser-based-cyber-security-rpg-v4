@@ -123,6 +123,11 @@ class Hacker {
       return isset($hacker[0]) ? $hacker[0] : false;
   }
 
+  /** Days in a row with a login, for the first login of a day. A missed day starts again at 1. */
+  public static function login_streak($login_last, $yesterday, $count) {
+    return $login_last == $yesterday ? $count + 1 : 1;
+  }
+
   public static function process_login() {
     // daily login
     $today = \Date::forge(time())->format("%Y-%m-%d");
@@ -137,17 +142,14 @@ class Hacker {
     if ($login_last != $today) {
       $updateData = array(
         'daily_login_last' => $today,
-        'daily_login_count' => 1
+        'daily_login_count' => static::login_streak($login_last, $yesterday, (int) static::get('daily_login_count'))
       );
 
       if ($updateData['daily_login_count'] > 1) {
-        if ($login_last == $yesterday) {
-          $updateData['daily_login_count'] = static::get('daily_login_count') + 1;
-          if ($updateData['daily_login_count'] == 5) \Model\Rewards::give(static::id(), array('achievements' => array(1)), "5th time's the charm");
-          if ($updateData['daily_login_count'] == 15) \Model\Rewards::give(static::id(), array('achievements' => array(2)), "15th time's the charm");
-          if ($updateData['daily_login_count'] == 30) \Model\Rewards::give(static::id(), array('achievements' => array(3)), "30th time's the charm");
-          if ($updateData['daily_login_count'] == 60) \Model\Rewards::give(static::id(), array('achievements' => array(4)), "60th time's the charm");
-        }
+        if ($updateData['daily_login_count'] == 5) \Model\Rewards::give(static::id(), array('achievements' => array(1)), "5th time's the charm");
+        if ($updateData['daily_login_count'] == 15) \Model\Rewards::give(static::id(), array('achievements' => array(2)), "15th time's the charm");
+        if ($updateData['daily_login_count'] == 30) \Model\Rewards::give(static::id(), array('achievements' => array(3)), "30th time's the charm");
+        if ($updateData['daily_login_count'] == 60) \Model\Rewards::give(static::id(), array('achievements' => array(4)), "60th time's the charm");
 
         \Model\Rewards::give(static::id(), array('experience' => 3 * $updateData['daily_login_count'] ), 'Stacked ' . $updateData['daily_login_count'] . ' days');
         \Messages::modal('Connected to the grid', "<p>You've connected to the grid " . $updateData['daily_login_count'] . " days in a row!</p><p>The more days you stack, the higher the rewards get!</p>");
