@@ -135,6 +135,8 @@ class Missions extends \Model {
                       $user = &$mission['users'][$mission['task']['data']['user']];
                       $user['security'] = false;
                       $user['password'] = false;
+                      $user['cracked'] = true;
+                      static::objective_check($mission, 2, $mission['task']['data']['user']);
                       break;
                     case 'crack_entity':
                       $entity = &$mission['entities'][$mission['task']['data']['entity']];
@@ -481,12 +483,19 @@ class Missions extends \Model {
         return false;
     }
 
+    private static function cracked($mission, $side) {
+        return !empty($mission['users'][$side['data']]['cracked']);
+    }
+
     public static function objective_check(&$mission, $type, $data, $objective_done = false) {
       if (!$objective_done) {
     	  $objective_done = true;
         if ($mission['objective']) {
         	foreach ($mission['objective']['sides'] as &$side) { if (isset($side['done'])) continue;
-        		if ($side['type'] == $type && ($side['data'] == $data || ($type == 8 && $side['data'] == $data['user_id']))) {
+        		if ($side['type'] == 2) {
+        			// A user stays cracked, so one cracked before the objective came up counts too.
+        			if (static::cracked($mission, $side)) $side['done'] = true;
+        		} elseif ($side['type'] == $type && ($side['data'] == $data || ($type == 8 && $side['data'] == $data['user_id']))) {
               if ($type == 8) {
                  $sql = explode('|', $side['data2']);
                  if ($data['db']->querySingle($sql[0]) == $sql[1]) {
@@ -513,6 +522,12 @@ class Missions extends \Model {
                         unset($s['required_objective']);
             }
     		$mission["objective"] = static::new_objective($mission, $mission['objective']['quest_id'], $mission['objective']['objective_order']);
+    		foreach ($mission['objective'] ? $mission['objective']['sides'] : array() as $next) {
+    			if ($next['type'] == 2 && static::cracked($mission, $next)) {
+    				static::objective_check($mission, 2, $next['data']);
+    				break;
+    			}
+    		}
     	}
     }
 

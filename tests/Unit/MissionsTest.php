@@ -37,6 +37,18 @@ final class MissionsTest extends TestCase
 		$this->assertFalse(Missions::requirement_running($mission, array('9')));
 	}
 
+	public function testCrackingAUserCompletesItsSideObjective(): void
+	{
+		$side = array('type' => 2, 'optional' => 0);
+		$mission = array(
+			'users' => array(1 => array('cracked' => true), 2 => array()),
+			'objective' => array('sides' => array(5 => $side + array('data' => '1'), 6 => $side + array('data' => '2'))),
+		);
+		Missions::objective_check($mission, 2, 1);
+		$this->assertTrue($mission['objective']['sides'][5]['done']);
+		$this->assertArrayNotHasKey('done', $mission['objective']['sides'][6]);
+	}
+
 	public function testEverySkillInfluencesAKnownCommand(): void
 	{
 		$influences = array_keys(Model\Skills::influence_total(null));
