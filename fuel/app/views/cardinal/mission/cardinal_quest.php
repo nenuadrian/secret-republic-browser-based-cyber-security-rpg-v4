@@ -54,7 +54,7 @@
 		<textarea class="form-control" name="summary"><?php echo $quest['summary']; ?></textarea>
 		<div class="row">
 			<div class="col-md-6">
-				<label>time (s)</label>
+				<label>time (minutes)</label>
 				<input type="number" class="form-control" name="duration" value="<?php echo $quest['duration']; ?>" />
 			</div>
 			<div class="col-md-6">

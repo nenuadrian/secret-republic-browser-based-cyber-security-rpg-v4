@@ -32,14 +32,9 @@ On `/cardinal/missions`, **add group** creates a storyline. Group fields:
 | `live` | Visible to players |
 
 **add** inside a group creates a mission. Mission fields include `name`, `type` (Normal, Daily or
-Repeatable), `level`, `required_quest_id`, `summary` (HTML shown in the list), `duration`, `live`, and
+Repeatable), `level`, `required_quest_id`, `summary` (HTML shown in the list), `duration` (in minutes), `live`, and
 the rewards `money`, `experience` and `skill_points`. `default_connection` picks a service user the player
 is connected to when the mission starts.
-
-:::caution[Duration is in minutes]
-The editor labels the duration field "time (s)", but the game multiplies it by 60. A value of `100`
-gives the player 100 minutes.
-:::
 
 ## 2. Servers, services, users and entities
 

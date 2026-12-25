@@ -34,7 +34,7 @@
 		  <div class="text-center">
 				<?php if (!$q['times'] || $q['type'] != 3): ?>
 					<p><small>
-					 <?php echo Date::forge($q['duration'])->format("%H:%M:%S"); ?>	-
+					 <?php echo \Model\Missions::duration_text($q['duration']); ?>	-
 						<i class="fa fa-cube"></i> <?php echo number_format($q['money']); ?> - <?php echo number_format($q['skill_points']); ?> skill points - <?php echo number_format($q['experience']); ?> exp
 					</small></p><br/>
 				<?php endif; ?>
