@@ -24,7 +24,7 @@ in-game operating system and speaks to you. You register, read the story, and st
 | Money | header (cube icon) | Earned from missions and training. |
 | [Missions](../missions/) | `/quests` | Normal (once), daily (every 24 h) or repeatable. One mission runs at a time. |
 | Skills | `/skills` | Six skills: Parallel programming, Vulnerability analysis, Network security, Database, Firewall cracking and Cryptography. Each skill point adds one skill experience. |
-| Knowledge | `/knowledge` | Three trees: Reconnaissance, Cryptology and Stealth. Studying takes 5 minutes and grants skill experience. |
+| Knowledge | `/knowledge` | Three trees: Reconnaissance, Cryptology and Stealth. Studying takes 5 minutes and grants skill experience. A level can need a player level, other knowledge and money, which is paid when the study starts. |
 | Training | `/train` | A random "Decryption" training run (about 17 minutes) that awards experience, money, a skill point and training experience, then has a 6-hour cooldown. |
 | Rewards | `/rewards` | Every completed mission or training run creates a reward you claim manually. The header shows unclaimed rewards. |
 | Rankings | `/rankings` | Global leaderboard, recomputed by the [rankings cron job](../../getting-started/cron-jobs/). |

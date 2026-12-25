@@ -29,6 +29,14 @@ class Controller_Knowledge extends Controller {
     if (Task::get_one(Hacker::id(), 4)) Response::redirect(Uri::create('knowledge/learning'));
 	   $knowledge = Knowledge::process(Hacker::get('knowledge'));
 
+    if (!isset($knowledge[$k_id]) || !$knowledge[$k_id]['requires']['fulfilled']) {
+      Messages::error('Requirements have not been fulfilled');
+      Response::redirect(Uri::create('knowledge'));
+    }
+    if (isset($knowledge[$k_id]['requires']['money'])) {
+      Hacker::update(array('money' => DB::expr('money - ' . intval($knowledge[$k_id]['requires']['money']))));
+    }
+
     $data['knowledge'] = $k_id;
     Task::create(Hacker::id(), 4, 300, $data);
     Messages::voice('ability_in_progress');

@@ -74,7 +74,7 @@ class Knowledge extends \Model {
             $user_knows[$k_id]['skills'] = $k['skills']($user_knows[$k_id]['level'] + 1);
             $user_knows[$k_id]['requires'] = $k['requires']($user_knows[$k_id]['level'] + 1);
             $fulfilled = $user_knows[$k_id]['requires']['level'] <= \Hacker::get('level');
-            if (isset($user_knows[$k_id]['requires']['money'])) $fulfilled = $user_knows[$k_id]['requires']['money'] <= \Hacker::get('money');
+            if (isset($user_knows[$k_id]['requires']['money'])) $fulfilled = $fulfilled && $user_knows[$k_id]['requires']['money'] <= \Hacker::get('money');
             foreach ($user_knows[$k_id]['requires']['knows'] as $r_k_id => &$r_k) {
                 $r_k = array('level' => $r_k, 'fulfilled' => $user_knows[$r_k_id]['level'] >= $r_k);
                 $fulfilled = !$r_k['fulfilled'] ? false : $fulfilled;
