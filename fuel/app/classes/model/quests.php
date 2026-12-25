@@ -52,12 +52,20 @@ class Quests extends \Model {
         return false;
     }
 
+    /** Whether finishing the mission gives its reward. Repeatable missions give it the first time. */
+    public static function rewarded($type, $first_time) {
+        return $type != 3 || $first_time;
+    }
+
+    /** Records that the player finished the mission, and returns whether it was the first time. */
     public static function record_completion($user_id, $quest_id, $time) {
         $user_mission = \DB::select('user_mission_id', 'best_time')->from('user_mission')->where('quest_id', $quest_id)->where('user_id', $user_id)->execute()->as_array();
         if (!count($user_mission)) {
             \DB::insert('user_mission')->set(array('quest_id' => $quest_id, 'user_id' => $user_id, 'last_done' => time(), 'best_time' => $time))->execute();
+            return true;
         } else {
             \DB::update('user_mission')->set(array('times' => \DB::expr('times + 1'), 'last_done' => time(), 'best_time' => min($time, $user_mission[0]['best_time'])))->where('user_mission_id', $user_mission[0]['user_mission_id'])->execute();
+            return false;
         }
     }
 

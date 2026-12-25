@@ -27,4 +27,11 @@ final class QuestsTest extends TestCase
 	{
 		$this->assertTrue($this->available(3, 4, time()));
 	}
+
+	public function testRepeatableMissionsRewardTheFirstTime(): void
+	{
+		$this->assertTrue(Quests::rewarded(3, true));
+		$this->assertFalse(Quests::rewarded(3, false));
+		$this->assertTrue(Quests::rewarded(2, false));
+	}
 }

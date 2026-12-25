@@ -49,7 +49,7 @@ class Controller_Quests extends Controller {
         if (!$task) Response::redirect(Uri::create('quests'));
 
         if (isset($task['data']['mission']['completed'])) {
-            Quests::record_completion($task['user_id'], $task['data_id'], $task['task_duration'] - $task['remaining']);
+            $first_time = Quests::record_completion($task['user_id'], $task['data_id'], $task['task_duration'] - $task['remaining']);
 
             $task['complete'] = time();
             $task['complete_status'] = 1;
@@ -60,7 +60,7 @@ class Controller_Quests extends Controller {
               'money' => $quest['money'],
               'skill_points' => $quest['skill_points']
             );
-            Rewards::give(Hacker::id(), $reward, 'Mission');
+            if (Quests::rewarded($quest['type'], $first_time)) Rewards::give(Hacker::id(), $reward, 'Mission');
 
             Messages::modal('Mission complete', '<p class="text-center">You have succesfully finished the mission!</p>');
             Task::save($task);

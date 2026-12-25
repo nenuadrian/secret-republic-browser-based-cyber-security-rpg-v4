@@ -19,7 +19,7 @@ class Missions extends \Model {
   			     'name' => 'Daily'
   			),
   			3 => array(
-  			     'name' => 'Reapatable (no subsequent rewards)'
+  			     'name' => 'Repeatable (no subsequent rewards)'
   			),
   		);
     public static $service_types = array(

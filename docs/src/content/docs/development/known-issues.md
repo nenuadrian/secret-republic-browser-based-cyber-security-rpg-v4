@@ -14,7 +14,6 @@ and a good first contribution. Paths are relative to `fuel/app/`.
 | Skill bonuses only affect `ping`/`nmap`. The cracking key (`crack`) doesn't match the skill keys (`crack_1/2/3`) | `classes/model/missions.php` → `add_task()` |
 | `required_running` with the `entityId:serviceId` form can never be satisfied | `classes/model/missions.php` |
 | Mission duration is minutes in play, labelled seconds in the editor, and formatted as seconds in the list | `controller/quests.php`, `views/cardinal/mission/cardinal_quest.php` |
-| "Repeatable (no subsequent rewards)" missions do give rewards every time | `classes/controller/quests.php` |
 
 ## Incomplete features
 

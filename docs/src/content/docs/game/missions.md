@@ -60,7 +60,7 @@ allowed; results are shown as a table. Objectives can require the data to reach 
 - You can **cancel** a running mission at any time.
 - On success you receive the mission's money, experience and skill points as a **reward** to claim.
 - **Normal** missions can be completed once, **daily** missions again after 24 hours, and **repeatable**
-  missions any time.
+  missions any time, with the reward for the first time.
 
 ## Starter content
 
