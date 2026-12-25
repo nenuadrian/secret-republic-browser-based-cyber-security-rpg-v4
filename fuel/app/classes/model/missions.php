@@ -434,6 +434,11 @@ class Missions extends \Model {
     }
 
 
+    /** A mission's duration, which is in minutes, as hours, minutes and seconds. */
+    public static function duration_text($minutes) {
+        return sprintf('%02d:%02d:00', intdiv((int) $minutes, 60), $minutes % 60);
+    }
+
     public static function add_task(&$mission, $type, $duration, $data, $influence_type = false) {
       if ($influence_type && isset($mission['skills_influence'][$influence_type])) {
           $duration = min(5, round($duration - ($duration / 100) * $mission['skills_influence'][$influence_type]));
