@@ -94,6 +94,11 @@ class Skills extends \Model {
     	return $level * 10;
     }
 
+    /** Whether a player with $available skill points can put $points into the skill. */
+    public static function can_add_points($skills, $skill_id, $points, $available) {
+        return isset($skills[$skill_id]) && $points > 0 && $points <= $available;
+    }
+
     public static function add_experience(&$skill, $exp) {
     	if (!isset($skill['exp_next'])) $skill['exp_next'] = Skills::experience($skill['level'] + 1);
 
