@@ -66,6 +66,7 @@ Open **objectives** (`/cardinal/quest_objectives/<id>`). Each objective has an o
 | ID | Type | Data | Completed when the player… |
 | -- | ---- | ---- | -------------------------- |
 | 1 | Connect 2 user | user | connects to that service user |
+| 2 | Crack user | user | has cracked that service user, before or during the objective |
 | 3 | Delete entity | entity | erases the file or email |
 | 4 | Execute entity | entity | runs the executable |
 | 7 | Execute entity on user | entity + user | runs the executable while connected as that user |
@@ -77,11 +78,6 @@ Example SQL check: `SELECT count(*) FROM company|3`.
 
 The objective is done when all **non-optional** side objectives are done. Optional side objectives can
 only be flagged in the database (`quest_objective.optional = 1`).
-
-:::note
-Type `2 · Crack user` appears in the list but is never checked by the game, so it can't complete an
-objective. Use _Connect 2 user_ after the crack instead.
-:::
 
 ## 4. Dynamic text: shortcodes
 

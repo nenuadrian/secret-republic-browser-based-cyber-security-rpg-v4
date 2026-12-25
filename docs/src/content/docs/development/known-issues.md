@@ -6,12 +6,6 @@ description: Known gameplay bugs and limitations in Secret Republic, with pointe
 Secret Republic is an alpha. These issues are known in the current code. Each is a self-contained fix
 and a good first contribution. Paths are relative to `fuel/app/`.
 
-## Gameplay
-
-| Issue | Where |
-| ----- | ----- |
-| Side objective type **Crack user** is never checked, so it can't complete | `classes/model/missions.php` |
-
 ## Incomplete features
 
 - **Grid** and **Features** pages are stubs that use a `node` table which doesn't exist in `db.sql`.
