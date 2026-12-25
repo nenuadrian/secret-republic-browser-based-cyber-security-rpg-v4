@@ -13,7 +13,6 @@ and a good first contribution. Paths are relative to `fuel/app/`.
 | Side objective type **Crack user** is never checked, so it can't complete | `classes/model/missions.php` |
 | Skill bonuses only affect `ping`/`nmap`. The cracking key (`crack`) doesn't match the skill keys (`crack_1/2/3`) | `classes/model/missions.php` → `add_task()` |
 | `required_running` with the `entityId:serviceId` form can never be satisfied | `classes/model/missions.php` |
-| Rewards can be claimed more than once by re-submitting the form | `classes/controller/rewards.php`, `classes/model/rewards.php` |
 | Negative skill points can be submitted | `classes/controller/skills.php` |
 | Knowledge requirements (level and money) are only enforced by hiding links, and no money is deducted | `classes/model/knowledge.php` |
 | `/quests/play/<id>` doesn't check level, prerequisites or live status | `classes/controller/quests.php` |

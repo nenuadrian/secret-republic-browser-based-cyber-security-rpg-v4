@@ -34,8 +34,8 @@ class Controller_Rewards extends Controller {
     	$reward = $reward[0];
 
     	if (Input::post('claim')) {
-    		Rewards::claim($reward);
-        Messages::success('Reward has been applied to your account, ' . Hacker::username() . '!');
+    		if (Rewards::claim($reward)) Messages::success('Reward has been applied to your account, ' . Hacker::username() . '!');
+    		else Messages::error('This reward has been claimed already.');
     		Response::redirect(Uri::current());
     	}
       if (isset($reward['achievements'])) $reward['achievements'] = json_decode($reward['achievements'], true);
