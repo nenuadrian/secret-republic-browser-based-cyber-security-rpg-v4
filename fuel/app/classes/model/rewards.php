@@ -2,7 +2,13 @@
 
 namespace Model;
 class Rewards extends \Model {
+    /** Pays a reward to its player once, and returns false when it was claimed before. */
     public static function claim($reward) {
+        // The update changes a row for one request alone, even when the form is sent twice at once.
+        $claimed = \DB::update('reward')->set(array('claimed' => \DB::expr('NOW()')))
+          ->where('reward_id', $reward['reward_id'])->where('claimed', 'IS', NULL)->execute();
+        if (!$claimed) return false;
+
         $hacker = \DB::select('experience', 'level', 'skill_points', 'money')->from('user')->where('user_id', $reward['user_id'])->execute()->as_array()[0];
 
         if ($reward['experience']) {
@@ -36,7 +42,7 @@ class Rewards extends \Model {
         }
 
         \Hacker::update($hacker, $reward['user_id']);
-        \DB::update('reward')->set(array('claimed' => \DB::expr('NOW()')))->where('reward_id', $reward['reward_id'])->execute();
+        return true;
     }
 
 
