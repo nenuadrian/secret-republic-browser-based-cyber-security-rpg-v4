@@ -4,8 +4,8 @@ Thanks for having a look! Pull requests are welcome, whether they fix a bug, imp
 page or add a mission.
 
 The [known issues](https://nenuadrian.github.io/secret-republic-browser-based-cyber-security-rpg-v4/development/known-issues/)
-are the place to find a first one. Each names the file to change, such as the daily streak that stays at 1
-or the rewards that can be claimed twice, and a pull request that fixes one also takes it off that page.
+are the place to find a first one, such as the feedback form, which fails for visitors without an account.
+A pull request that fixes one also takes it off that page.
 Missions are built in the
 [mission designer](https://nenuadrian.github.io/secret-republic-browser-based-cyber-security-rpg-v4/admin/mission-designer/)
 and ship as rows of `fuel/app/db.sql`.

@@ -10,7 +10,6 @@ and a good first contribution. Paths are relative to `fuel/app/`.
 
 | Issue | Where |
 | ----- | ----- |
-| The daily-login streak never goes above 1, so streak experience and all four achievements can't be earned | `packages/hacker/classes/hacker.php` → `process_login()` |
 | Side objective type **Crack user** is never checked, so it can't complete | `classes/model/missions.php` |
 | Skill bonuses only affect `ping`/`nmap`. The cracking key (`crack`) doesn't match the skill keys (`crack_1/2/3`) | `classes/model/missions.php` → `add_task()` |
 | `required_running` with the `entityId:serviceId` form can never be satisfied | `classes/model/missions.php` |
