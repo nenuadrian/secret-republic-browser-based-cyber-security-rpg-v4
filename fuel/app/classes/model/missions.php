@@ -11,6 +11,10 @@ use \Model\DBMock;
 class Missions extends \Model {
     public static $shortcode = false;
     private static $shortcode_mission = false;
+
+    // The security of a user that has a password and can't be cracked.
+    const UNCRACKABLE = 999999;
+
     public static $types = array(
   			1 => array(
   			     'name' => 'Normal'
@@ -150,7 +154,7 @@ class Missions extends \Model {
 
     public static function interface_server_actions(&$mission, &$tVars) {
         if (\Input::post('ping') && $target = \Input::post('ip')) {
-            static::add_task($mission, 'ping', 60, $target, 'scan');
+            static::add_task($mission, 'ping', 5, $target, 'scan');
             return;
         }
         if ($user_id = intval(\Input::post('user_id'))) {
@@ -159,7 +163,7 @@ class Missions extends \Model {
             $server = &$mission['servers'][$service['quest_server_id']];
 
             if (\Input::post('action') == 'crack') {
-              static::add_task($mission, 'crack', $user['security'], array('user' => $user_id), 'crack');
+              static::add_task($mission, 'crack', $user['security'], array('user' => $user_id), 'crack_' . $service['type']);
               \Messages::voice('cracking_initiated');
             }
 
@@ -183,7 +187,7 @@ class Missions extends \Model {
                 $server['custom_name'] = \Input::post('custom_name');
             }
             if (\Input::post('action') == 'scan') {
-                static::add_task($mission, 'scan', 30, $srv_id, 'scan');
+                static::add_task($mission, 'scan', 5, $srv_id, 'scan');
             }
         }
     }
@@ -204,7 +208,7 @@ class Missions extends \Model {
                     }
                 }
                 if (\Input::post('action') == 'crack') {
-                    static::add_task($mission, 'crack_entity', $entity['security'], array('entity' => $entity_id), 'crack');
+                    static::add_task($mission, 'crack_entity', $entity['security'], array('entity' => $entity_id), 'decrypt');
                 }
             } else {
                 if (!isset($entity['running'])) {
@@ -396,7 +400,7 @@ class Missions extends \Model {
         foreach ($mission['users'] as $user_id => &$u) {
           $u['username'] = static::do_shortcode(false, html_entity_decode($u['username'], ENT_QUOTES));
           if ($u['password'] && !$u['security']) {
-            $u['security'] = 999999;
+            $u['security'] = static::UNCRACKABLE;
           }
 
           if ($mission['services'][$u['service_id']]['type'] == 3) {
@@ -439,9 +443,15 @@ class Missions extends \Model {
         return sprintf('%02d:%02d:00', intdiv((int) $minutes, 60), $minutes % 60);
     }
 
+    /** Seconds a task takes once skills have taken $influence % off, down to 5 for one that takes longer. */
+    public static function task_duration($duration, $influence) {
+        if ($duration >= static::UNCRACKABLE) return $duration;
+        return (int) max(min(5, $duration), round($duration - ($duration / 100) * $influence));
+    }
+
     public static function add_task(&$mission, $type, $duration, $data, $influence_type = false) {
       if ($influence_type && isset($mission['skills_influence'][$influence_type])) {
-          $duration = min(5, round($duration - ($duration / 100) * $mission['skills_influence'][$influence_type]));
+          $duration = static::task_duration($duration, $mission['skills_influence'][$influence_type]);
       }
     	$mission['task'] = array('task_start' => time(), 'task_duration' => $duration, 'type' => $type, 'data' => $data);
     }
