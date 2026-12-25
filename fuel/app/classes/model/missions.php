@@ -192,6 +192,14 @@ class Missions extends \Model {
         }
     }
 
+    /** Whether a program that another one requires is running, on the service it names if it names one. */
+    public static function requirement_running($mission, $requirement) {
+        if (!isset($mission['entities'][$requirement[0]]['running'])) return false;
+        if (!isset($requirement[1])) return true;
+        $user_id = $mission['entities'][$requirement[0]]['user_id'];
+        return $mission['users'][$user_id]['service_id'] == $requirement[1];
+    }
+
     public static function interface_entity(&$mission, &$tVars) {
         $entity_id = $mission['connected']['entity'];
         $entity = &$mission['entities'][$entity_id];
@@ -214,9 +222,7 @@ class Missions extends \Model {
                 if (!isset($entity['running'])) {
                     if (\Input::post('action') == 'execute') {
                         foreach($entity['required_running'] as $rr) {
-                            if (!isset($mission['entities'][$rr[0]]['running']) || (isset($rr[1]) && $mission['entities'][$rr[0]]['service_id'] != $rr[1])) {
-                                return;
-                            }
+                            if (!static::requirement_running($mission, $rr)) return;
                         }
                         $entity['running'] = true;
                         static::objective_check($mission, 4, $entity_id);

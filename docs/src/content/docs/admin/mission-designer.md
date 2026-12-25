@@ -55,7 +55,8 @@ Open **servers** from the mission menu (`/cardinal/quest_servers/<id>`).
   to crack it). A password with security `0` cannot be cracked.
 - **Entity**: `title`, `content`, `entity_order`, `security` (greater than 0 means encrypted, and is also
   the crack time), `password` (file decryption), `sender_receiver` (mail only), `required_objective`, and
-  `required_running` (executables only: comma-separated entity IDs that must be running first).
+  `required_running` (executables only: comma-separated entity IDs that must be running first, each as
+  `entityId` or as `entityId:serviceId` when it has to run on that service).
 
 ## 3. Objectives
 
